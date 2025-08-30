@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Vocacional de Psicologia | Estilo Capricho</title>
+    <style>
+        /* Estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fff5f7;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Cabeçalho */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff85a2, #ff5c8d);
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: white;
+            font-weight: 300;
+        }
+        
+        /* Aviso importante */
+        .warning {
+            background-color: #fff;
+            border: 3px dashed #ff5c8d;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .warning h2 {
+            color: #ff5c8d;
+            margin-bottom: 10px;
+        }
+        
+        /* Área do teste */
+        .test-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #444;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .option {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background-color: #ffecef;
+            transform: translateY(-3px);
+        }
+        
+        .option.selected {
+            background-color: #ff5c8d;
+            color: white;
+        }
+        
+        /* Botões */
+        .btn {
+            background: linear-gradient(to right, #ff5c8d, #ff85a2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 4px 10px rgba(255, 92, 141, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 92, 141, 0.4);
+        }
+        
+        /* Resultado */
+        .result {
+            display: none;
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .result h2 {
+            color: #ff5c8d;
+            margin-bottom: 20px;
+        }
+        
+        .area-name {
+            font-size: 1.8rem;
+            color: #ff5c8d;
+            margin: 15px 0;
+        }
+        
+        .area-description {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* Animações */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Teste Vocacional de Psicologia</h1>
+            <p class="subtitle">Descubra qual área da psicologia combina mais com você!</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="warning">
+            <h2>⚠️ AVISO IMPORTANTE</h2>
+            <p>Este teste é apenas para fins de trabalho acadêmico e não substitui uma avaliação psicológica profissional. Os resultados são meramente informativos e não devem ser considerados como orientação vocacional definitiva.</p>
+        </div>
+        
+        <div class="test-container" id="test-container">
+            <!-- As perguntas serão inseridas aqui via JavaScript -->
+        </div>
+        
+        <button class="btn" id="calculate-btn">Descobrir minha área!</button>
+        
+        <div class="result" id="result">
+            <h2>Seu resultado:</h2>
+            <div id="result-content"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Teste desenvolvido para fins acadêmicos. Consulte um psicólogo para uma avaliação profissional.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Áreas da Psicologia
+        const psychologyAreas = [
+            {
+                name: "Psicologia Clínica",
+                description: "Atua no diagnóstico, prevenção e tratamento de problemas psicológicos. Trabalha com psicoterapia individual, em grupo ou familiar em consultórios, clínicas ou hospitais."
+            },
+            {
+                name: "Psicologia Organizacional e do Trabalho",
+                description: "Atua em empresas, focando no comportamento humano no ambiente de trabalho. Desenvolve processos de recrutamento, treinamento, clima organizacional e saúde do trabalhador."
+            },
+            {
+                name: "Psicologia Escolar/Educacional",
+                description: "Trabalha em instituições de ensino, auxiliando no desenvolvimento de alunos, orientando professores e desenvolvendo programas educacionais."
+            },
+            {
+                name: "Psicologia Social",
+                description: "Estuda a interação entre pessoas e grupos em contextos sociais. Atua em comunidades, desenvolvendo projetos sociais e políticas públicas."
+            },
+            {
+                name: "Psicologia do Esporte",
+                description: "Trabalha com atletas e equipes esportivas, desenvolvendo habilidades mentais para melhorar o desempenho esportivo e lidar com a pressão competitiva."
+            },
+            {
+                name: "Psicologia Jurídica",
+                description: "Atua no sistema judiciário, realizando avaliações psicológicas, elaborando laudos e acompanhando casos envolvendo adoção, guarda de filhos, etc."
+            },
+            {
+                name: "Neuropsicologia",
+                description: "Estuda as relações entre o cérebro e o comportamento humano. Atua na avaliação e reabilitação de pessoas com lesões ou doenças neurológicas."
+            },
+            {
+                name: "Psicologia do Trânsito",
+                description: "Realiza avaliações psicológicas para motoristas, trabalha com educação no trânsito e pesquisa sobre comportamentos de risco."
+            },
+            {
+                name: "Psicologia Hospitalar",
+                description: "Atua em hospitais, dando suporte emocional a pacientes, familiares e equipes de saúde, auxiliando no enfrentamento de doenças e tratamentos."
+            },
+            {
+                name: "Psicopedagogia",
+                description: "Investiga processos de aprendizagem e suas dificuldades, desenvolvendo intervenções para melhorar o desempenho escolar."
+            }
+        ];
+
+        // Perguntas do teste
+        const questions = [
+            "Como você se vê trabalhando?",
+            "Qual ambiente de trabalho mais te atrai?",
+            "O que mais te motiva profissionalmente?",
+            "Como você lida com desafios?",
+            "Qual sua principal habilidade?",
+            "Qual aspecto você considera mais importante no trabalho?",
+            "Como você prefere se comunicar?",
+            "O que te deixa mais satisfeito(a) no trabalho?"
+        ];
+
+        // Opções de resposta para cada pergunta (cada opção está vinculada a uma área)
+        const options = [
+            ["Ajudando pessoas individualmente", "Trabalhando em equipe", "Pesquisando e estudando", "Desenvolvendo projetos comunitários", "Trabalhando com alto desempenho", "Avaliando situações complexas", "Estudando o cérebro e comportamento", "Educando e prevenindo problemas", "Trabalhando em ambiente de saúde", "Ensinando e facilitando aprendizados"],
+            ["Consultório particular", "Empresas e organizações", "Escolas e universidades", "Comunidades e ONGs", "Clubes esportivos", "Fóruns e tribunais", "Laboratórios de pesquisa", "Centros de formação de condutores", "Hospitais e clínicas", "Espaços educacionais"],
+            ["Ver pessoas superando problemas", "Contribuir para o sucesso organizacional", "Auxiliar no desenvolvimento de outros", "Promover transformação social", "Atingir metas e resultados", "Garantir justiça e direitos", "Compreender o funcionamento mental", "Promover segurança e prevenção", "Oferecer conforto em momentos difíceis", "Facilitar processos de aprendizagem"],
+            ["Ouvindo com empatia", "Planejando estrategicamente", "Criando métodos educativos", "Mobilizando pessoas", "Superando limites", "Analisando detalhadamente", "Investigando cientificamente", "Seguindo protocolos", "Acolhendo emocionalmente", "Adaptando métodos de ensino"],
+            ["Capacidade de escuta", "Liderança e gestão", "Didática e comunicação", "Sensibilidade social", "Foco e disciplina", "Imparcialidade e ética", "Capacidade analítica", "Paciência e perseverança", "Resiliência emocional", "Criatividade pedagógica"],
+            ["Relação de confiança", "Resultados e eficiência", "Desenvolvimento contínuo", "Impacto social", "Performance e excelência", "Justiça e equidade", "Precisão e rigor científico", "Segurança e prevenção", "Humanização do cuidado", "Acessibilidade educacional"],
+            ["Conversas individuais profundas", "Reuniões e apresentações", "Aulas e palestras", "Dinâmicas grupais", "Feedback direto e objetivo", "Relatórios e documentos formais", "Artigos e publicações", "Orientações claras e diretas", "Diálogo empático", "Atividades interativas"],
+            ["Ver a evolução de um paciente", "Alcançar metas organizacionais", "Contribuir para o sucesso de alunos", "Ver mudanças na comunidade", "Conquistas e vitórias", "Resolução justa de casos", "Descobertas científicas", "Redução de acidentes", "Melhora no estado de pacientes", "Superação de dificuldades de aprendizado"]
+        ];
+
+        // Inicializar o teste
+        function initTest() {
+            const testContainer = document.getElementById('test-container');
+            
+            questions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                const questionText = document.createElement('h3');
+                questionText.className = 'question-text';
+                questionText.textContent = `${index + 1}. ${question}`;
+                questionElement.appendChild(questionText);
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options';
+                
+                options[index].forEach((option, optionIndex) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    optionElement.textContent = option;
+                    optionElement.dataset.area = optionIndex;
+                    
+                    optionElement.addEventListener('click', function() {
+                        // Desselecionar outras opções nesta pergunta
+                        const siblings = optionsContainer.querySelectorAll('.option');
+                        siblings.forEach(sib => sib.classList.remove('selected'));
+                        
+                        // Selecionar esta opção
+                        this.classList.add('selected');
+                    });
+                    
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                questionElement.appendChild(optionsContainer);
+                testContainer.appendChild(questionElement);
+            });
+        }
+
+        // Calcular resultado
+        function calculateResult() {
+            const selectedOptions = document.querySelectorAll('.option.selected');
+            
+            if (selectedOptions.length < questions.length) {
+                alert('Por favor, responda todas as perguntas antes de ver seu resultado!');
+                return;
+            }
+            
+            // Contar votos para cada área
+            const areaVotes = new Array(psychologyAreas.length).fill(0);
+            
+            selectedOptions.forEach(option => {
+                const areaIndex = parseInt(option.dataset.area);
+                areaVotes[areaIndex]++;
+            });
+            
+            // Encontrar a área com mais votos
+            let maxVotes = 0;
+            let resultAreaIndex = 0;
+            
+            for (let i = 0; i < areaVotes.length; i++) {
+                if (areaVotes[i] > maxVotes) {
+                    maxVotes = areaVotes[i];
+                    resultAreaIndex = i;
+                }
+            }
+            
+            // Exibir resultado
+            showResult(resultAreaIndex);
+        }
+
+        // Mostrar resultado
+        function showResult(areaIndex) {
+            const resultArea = psychologyAreas[areaIndex];
+            const resultContent = document.getElementById('result-content');
+            
+            resultContent.innerHTML = `
+                <div class="area-name">${resultArea.name}</div>
+                <div class="area-description">${resultArea.description}</div>
+                <p>Lembre-se: este é apenas um teste informativo para trabalho acadêmico e não substitui uma avaliação profissional.</p>
+            `;
+            
+            document.getElementById('result').style.display = 'block';
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        // Inicializar o teste quando a página carregar
+        window.onload = function() {
+            initTest();
+            
+            // Adicionar evento ao botão
+            document.getElementById('calculate-btn').addEventListener('click', calculateResult);
+        };
+    </script>
+</body>
+</html>
